@@ -3,18 +3,15 @@ name: CI
 on: [workflow_dispatch, push, pull_request]  # yamllint disable-line rule:truthy
 jobs:
   omnilint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6.0.0
-      - uses: docker://lpenz/omnilint:0.5.2
+    uses: lpenz/omnilint/.github/workflows/omnilint.yml@v0.11.0
   tests:
     strategy:
       matrix:
         preset: [install]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.0.0
-      - uses: docker://lpenz/ghaction-cmake:0.23.0
+      - uses: actions/checkout@v7.0.1
+      - uses: docker://lpenz/ghaction-cmake:0.24.0
         with:
           preset: ${{ matrix.preset }}
   publish-packagecloud:
@@ -30,27 +27,24 @@ jobs:
             distro: ubuntu
             version: noble
     steps:
-      - uses: actions/checkout@v6.0.0
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: docker/setup-qemu-action@v3.7.0
-      - uses: docker://lpenz/ghaction-cmake:0.23.0
-        if: matrix.variant.image == 'debian-trixie-amd64'
-        with:
-          preset: cpack
-      - uses: docker://lpenz/ghaction-cmake:0.23.0
-        if: matrix.variant.image == 'ubuntu-noble-amd64'
-        with:
-          preset: cpack
+      - uses: docker/setup-qemu-action@v4.4.0
+      - name: cpack
+        run: |
+          docker run --rm -u "$UID" -w "$PWD" -v "${PWD}:${PWD}" \
+            -e INPUT_PRESET=cpack \
+            "lpenz/ghaction-cmake:0.23.0-${{ matrix.variant.image }}"
       - run: |
           for f in *.deb; do ls -l "$f"; dpkg --info "$f"; done
           sudo rm -rf _CPack_Packages
       - id: version
-        uses: docker://lpenz/ghaction-version-gen:0.18.0
-      - uses: docker://lpenz/ghaction-packagecloud:0.5
+        uses: docker://lpenz/ghaction-version-gen:0.21.0
+      - uses: docker://lpenz/ghaction-packagecloud:0.6.0
         if: steps.version.outputs.version_commit != ''
         with:
-          repository: ${{ matrix.variant.distro }}/${{ matrix.variant.distro }}/${{
-            matrix.variant.version }}
+          repository: ${{ matrix.variant.distro }}/${{
+            matrix.variant.distro }}/${{ matrix.variant.version }}
         env:
           PACKAGECLOUD_TOKEN: ${{ secrets.PACKAGECLOUD_TOKEN }}

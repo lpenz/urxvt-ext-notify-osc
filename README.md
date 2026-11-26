@@ -1,8 +1,7 @@
+# urxvt-ext-notify-osc
+
 [![CI](https://github.com/lpenz/urxvt-ext-notify-osc/actions/workflows/ci.yml/badge.svg)](https://github.com/lpenz/urxvt-ext-notify-osc/actions/workflows/ci.yml)
 [![packagecloud](https://img.shields.io/badge/deb-packagecloud.io-844fec.svg)](https://packagecloud.io/app/lpenz/debian/search?q=urxvt-ext-notify-osc)
-
-urxvt-ext-notify-osc
-====================
 
 urxvt-ext-notify-osc is a urxvt OSC extension for desktop
 notifications.
@@ -22,7 +21,6 @@ attention to it.
 This works well even when a remote program in an ssh session prints
 the string. There is no dependency on X forwarding.
 
-
 ## Installation
 
 ### Manual installation
@@ -35,11 +33,9 @@ the string. There is no dependency on X forwarding.
 If one of these utilities is not present, the corresponding feature
 doesn't work.
 
-
 #### Installing
 
 Copy the *notify-osc* file to `~/.urxvt/ext`.
-
 
 ### Debian package
 
@@ -48,12 +44,11 @@ in [my packagecloud repository](https://packagecloud.io/lpenz/lpenz).
 
 This options gets the dependencies sorted automatically.
 
-
 ### Enabling
 
 Add *notify-osc* to the list of enabled urxvt extensions in `~/.Xresources`:
 
-```
+```text
 URxvt.perl-ext-common: ...,notify-osc
 ```
 
@@ -62,4 +57,3 @@ Reload the resources after editing that file by running:
 ```shell
 xrdb -merge ~/.Xresources
 ```
-
