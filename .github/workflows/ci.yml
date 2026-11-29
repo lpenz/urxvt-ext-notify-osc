@@ -14,8 +14,13 @@ jobs:
       - uses: docker://lpenz/ghaction-cmake:0.24.0
         with:
           preset: ${{ matrix.preset }}
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: docker://lpenz/ghaction-cmake:0.24.0
   publish-packagecloud:
-    needs: [omnilint, tests]
+    needs: [omnilint, tests, unit-tests]
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -35,7 +40,7 @@ jobs:
         run: |
           docker run --rm -u "$UID" -w "$PWD" -v "${PWD}:${PWD}" \
             -e INPUT_PRESET=cpack \
-            "lpenz/ghaction-cmake:0.23.0-${{ matrix.variant.image }}"
+            "lpenz/ghaction-cmake:0.24.0-${{ matrix.variant.image }}"
       - run: |
           for f in *.deb; do ls -l "$f"; dpkg --info "$f"; done
           sudo rm -rf _CPack_Packages
