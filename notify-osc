@@ -4,6 +4,8 @@
 # This file is subject to the terms and conditions defined in
 # file 'LICENSE', which is part of this source code package.
 
+#:META:RESOURCE:notify.debug:boolean:enable debug output
+
 =head1 NAME
 
 notify-osc - implement OSC notifications for urxvt
@@ -55,6 +57,7 @@ Debug output can be enabled via urxvt resource:
   URxvt.notify.debug: 1
 
 When enabled, parsing and execution details are printed to STDERR.
+The resource is read when urxvt starts.
 
 =head1 DISPLAYING A NOTIFICATION
 
@@ -94,13 +97,21 @@ sub dbg {
     warn "[notify-osc] @msg\n";
 }
 
+sub on_start {
+    my ($self) = @_;
+
+    $self->{notify_debug} = $self->x_resource_boolean("notify.debug") // 0;
+
+    ()
+}
+
 sub on_osc_seq_perl {
     my ($self, $osc, $resp) = @_;
 
     # Match and capture payload after "notify;"
     return unless $osc =~ /^notify;(.*)/;
 
-    my $debug = $self->resource("notify.debug") // 0;
+    my $debug = $self->{notify_debug} // 0;
 
     my $payload = $1 // '';
 
