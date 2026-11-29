@@ -67,8 +67,9 @@ arguments:
 urxvt-notify 'alert user' 'the tea is ready'
 ```
 
-It emits raw OSC when `TERM` starts with `rxvt` or `xterm`, and wraps the
-sequence for tmux passthrough when `TERM` starts with `screen` or `tmux`.
-On modern tmux, passthrough may need to be enabled with
-`set -g allow-passthrough on`. Other `TERM` values produce a warning and
-a non-zero exit status.
+If `TMUX` is set, the sequence is always wrapped for tmux passthrough,
+even when `TERM` was overridden inside the pane. Otherwise, it emits raw
+OSC when `TERM` starts with `rxvt` or `xterm`, and wraps the sequence when
+`TERM` starts with `screen` or `tmux`. On modern tmux, passthrough may
+need to be enabled with `set -g allow-passthrough on`. Other `TERM`
+values produce a warning and a non-zero exit status.

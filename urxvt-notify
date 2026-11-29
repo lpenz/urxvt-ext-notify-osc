@@ -16,6 +16,16 @@ body=$(osc_field "$*")
 
 msg=$(printf '\e]777;notify;%s;%s\a' "$summary" "$body")
 
+tmux_passthrough() {
+    printf '\ePtmux;\e%s\e\134' "$msg"
+}
+
+if [ -n "${TMUX-}" ]; then
+    # TMUX is authoritative: TERM can be overridden inside a tmux pane.
+    tmux_passthrough
+    exit 0
+fi
+
 case ${TERM-} in
     rxvt*|xterm*)
         # Print OSC directly:
@@ -23,7 +33,7 @@ case ${TERM-} in
         ;;
     screen*|tmux*)
         # Escape OSC through tmux to reach urxvt:
-        printf '\ePtmux;\e%s\e\134' "$msg"
+        tmux_passthrough
         ;;
     *)
         printf 'urxvt-notify: unsupported TERM=%s\n' "${TERM-}" >&2

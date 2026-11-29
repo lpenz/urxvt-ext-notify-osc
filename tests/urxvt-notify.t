@@ -8,6 +8,9 @@ use IPC::Open3;
 use Symbol qw(gensym);
 use Test::More;
 
+# Keep tmux detection deterministic: baseline is "not inside tmux".
+local $ENV{TMUX} = '';
+
 my $source = "$FindBin::Bin/..";
 do "$source/notify-osc";
 die $@ if $@;
@@ -38,6 +41,16 @@ is($out, "\e]777;notify;a\\;b;body\a", 'direct OSC uses real controls and escape
 
 ($out) = run_helper('tmux-256color', 'a;b', 'body');
 is($out, "\ePtmux;\e\e]777;notify;a\\;b;body\a\e\\", 'tmux passthrough wraps escaped OSC');
+
+{
+    local $ENV{TMUX} = '/tmp/tmux-1000/default,1234,0';
+    ($out) = run_helper('rxvt-unicode-256color', 'from', 'tmux');
+    is(
+        $out,
+        "\ePtmux;\e\e]777;notify;from;tmux\a\e\\",
+        'TMUX forces passthrough when TERM looks like a direct terminal',
+        );
+}
 
 ($out) = run_helper('rxvt-256color', "bad\e]x\a", 'ok');
 is($out, "\e]777;notify;bad]x;ok\a", 'control characters are stripped');
