@@ -30,6 +30,10 @@ install(
     PROGRAMS notify-osc
     DESTINATION "${CMAKE_INSTALL_LIBDIR}/${CMAKE_LIBRARY_ARCHITECTURE}/urxvt/perl"
     )
+install(
+    PROGRAMS urxvt-notify
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
 install (
     FILES README.md LICENSE AUTHORS
     DESTINATION ${CMAKE_INSTALL_DOCDIR}/
@@ -40,7 +44,7 @@ install (
 set(CPACK_GENERATOR DEB)
 set(CPACK_PACKAGE_CONTACT "Leandro Lisboa Penz <lpenz@lpenz.org>")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "urxvt OSC extension for desktop notifications")
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "rxvt-unicode")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "rxvt-unicode, libnotify-bin")
 set(CPACK_DEBIAN_PACKAGE_SECTION utils)
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 execute_process(COMMAND git describe --tags

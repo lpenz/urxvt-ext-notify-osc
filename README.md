@@ -35,7 +35,8 @@ doesn't work.
 
 #### Installing
 
-Copy the *notify-osc* file to `~/.urxvt/ext`.
+Copy the *notify-osc* file to `~/.urxvt/ext`, and put *urxvt-notify*
+somewhere in your `PATH` if you want to use the helper described below.
 
 ### Debian package
 
@@ -57,3 +58,18 @@ Reload the resources after editing that file by running:
 ```shell
 xrdb -merge ~/.Xresources
 ```
+
+## Sending notifications
+
+The *urxvt-notify* helper sends the OSC sequence for you and escapes its
+arguments:
+
+```shell
+urxvt-notify 'alert user' 'the tea is ready'
+```
+
+It emits raw OSC when `TERM` starts with `rxvt` or `xterm`, and wraps the
+sequence for tmux passthrough when `TERM` starts with `screen` or `tmux`.
+On modern tmux, passthrough may need to be enabled with
+`set -g allow-passthrough on`. Other `TERM` values produce a warning and
+a non-zero exit status.
