@@ -8,6 +8,19 @@ project(urxvt-ext-notify-osc)
 
 include(GNUInstallDirs)
 
+# Tests
+
+enable_testing()
+find_package(Perl REQUIRED)
+add_test(
+    NAME notify-osc
+    COMMAND ${PERL_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/notify-osc.t
+    )
+add_test(
+    NAME urxvt-notify
+    COMMAND ${PERL_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/urxvt-notify.t
+    )
+
 # Manual
 
 add_custom_command(
