@@ -38,9 +38,11 @@ Example with empty body:
 
 =head1 Escaping
 
-Semicolons inside fields must be escaped using C<\;>:
+Semicolons and backslashes inside fields must be escaped:
 
-  notify;summary;body with \; semicolon
+  notify;summary\;field;body with \\ and \; semicolon
+
+That is, C<\;> produces C<;> and C<\\> produces C<\>.
 
 =head1 BEHAVIOR
 
@@ -106,6 +108,32 @@ sub on_start {
     ()
 }
 
+sub split_osc {
+    my ($payload) = @_;
+
+    my @fields;
+    my $field = '';
+    my $escape = 0;
+
+    for my $char (split //, $payload) {
+        if ($escape) {
+            $field .= ($char eq '\\' || $char eq ';') ? $char : "\\$char";
+            $escape = 0;
+        } elsif ($char eq '\\') {
+            $escape = 1;
+        } elsif ($char eq ';' && !@fields) {
+            push @fields, $field;
+            $field = '';
+        } else {
+            $field .= $char;
+        }
+    }
+    $field .= '\\' if $escape;
+    push @fields, $field;
+
+    return @fields;
+}
+
 sub on_osc_seq_perl {
     my ($self, $osc, $resp) = @_;
 
@@ -116,9 +144,8 @@ sub on_osc_seq_perl {
 
     my $payload = $1 // '';
 
-    # Split into summary and body (only first semicolon matters)
-    my ($summary, $body) = split /(?<!\\);/, $payload, 2;
-    s/\\;/;/g for ($summary, $body);
+    # Split into summary and body (only first unescaped semicolon matters)
+    my ($summary, $body) = split_osc($payload);
 
     # Ensure defined values
     $summary //= '';

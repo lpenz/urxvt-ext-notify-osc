@@ -3,6 +3,7 @@
 osc_field() {
     local field
     field=$(printf '%s' "$1" | LC_ALL=C tr -d '\000-\037\177')
+    field=${field//\\/\\\\}
     field=${field//;/\\;}
     printf '%s' "$field"
 }
