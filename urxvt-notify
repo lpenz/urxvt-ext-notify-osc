@@ -1,9 +1,19 @@
 #!/bin/bash
 
-summary="$1"
-shift
+osc_field() {
+    local field
+    field=$(printf '%s' "$1" | LC_ALL=C tr -d '\000-\037\177')
+    field=${field//;/\\;}
+    printf '%s' "$field"
+}
 
-msg=$(printf '\e]777;notify;%s;%s\a' "$summary" "$*")
+summary=$(osc_field "${1-}")
+if [ "$#" -gt 0 ]; then
+    shift
+fi
+body=$(osc_field "$*")
+
+msg=$(printf '\e]777;notify;%s;%s\a' "$summary" "$body")
 
 if [ "$TERM" = "rxvt-256color" ]; then
     # Print OSC directly:
