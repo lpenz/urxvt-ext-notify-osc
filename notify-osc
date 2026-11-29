@@ -134,7 +134,7 @@ sub on_osc_seq_perl {
     # Don't send empty notifications
     return unless length $summary;
 
-    my @exec = ("notify-send", $summary);
+    my @exec = ("notify-send", "--", $summary);
     push @exec, $body if length $body;
 
     dbg($debug, "exec: @exec");
