@@ -13,7 +13,7 @@ the following:
 printf '\e]777;notify;alert user;the tea is ready\a'
 ```
 
-urxvt creates a desktop notification with *alert notification* as
+urxvt creates a desktop notification with *alert user* as
 summary and *the tea is ready* as the body. The terminal window also
 get its urgency hint set, which makes the window manager call your
 attention to it.
@@ -30,8 +30,7 @@ the string. There is no dependency on X forwarding.
 - *notify-send* is used to create the notifications. It lives
   in the *libnotify-bin* Debian package.
 
-If one of these utilities is not present, the corresponding feature
-doesn't work.
+If *notify-send* is not present, notifications don't work.
 
 #### Installing
 
@@ -43,7 +42,7 @@ somewhere in your `PATH` if you want to use the helper described below.
 You can find a debian package
 in [my packagecloud repository](https://packagecloud.io/lpenz/lpenz).
 
-This options gets the dependencies sorted automatically.
+This option gets the dependencies sorted automatically.
 
 ### Enabling
 
