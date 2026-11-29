@@ -4,6 +4,7 @@
 # This file is subject to the terms and conditions defined in
 # file 'LICENSE', which is part of this source code package.
 
+#:META:OSC_PERL:notify:desktop notifications
 #:META:RESOURCE:notify.debug:boolean:enable debug output
 
 =head1 NAME
