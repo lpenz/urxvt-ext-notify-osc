@@ -3,12 +3,12 @@
 summary="$1"
 shift
 
-msg="\e]777;notify;${summary};$*\a"
+msg=$(printf '\e]777;notify;%s;%s\a' "$summary" "$*")
 
 if [ "$TERM" = "rxvt-256color" ]; then
     # Print OSC directly:
-    printf "%s" "$msg"
+    printf '%s' "$msg"
 elif [ "$TERM" = "screen-256color" ]; then
     # Escape OSC through tmux to reach urxvt:
-    printf "\ePtmux;\e%s\e\\" "$msg"
+    printf '\ePtmux;\e%s\e\134' "$msg"
 fi
